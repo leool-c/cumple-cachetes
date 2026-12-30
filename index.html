@@ -4,46 +4,397 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>¡Cumpleaños! 🎉</title>
-    <!-- Cargando Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuentes modernas y alegres -->
+    <!-- Fuentes de respaldo (si no cargan, usa fuentes del sistema igual de bonitas) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* Evitar desbordes y corrimientos en cualquier celular */
+        /* Reset universal para evitar corrimientos en cualquier celular o PC */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         html, body {
             width: 100%;
             max-width: 100vw;
+            min-height: 100vh;
             overflow-x: hidden;
-            box-sizing: border-box;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        /* Configuración de fuentes y fondo animado */
         body {
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #fef9c3 100%);
             background-size: 200% 200%;
             animation: gradientBG 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #1e293b;
             touch-action: manipulation;
         }
 
-        h1, h2, .font-title {
-            font-family: 'Fredoka', sans-serif;
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
         }
 
+        .hidden {
+            display: none !important;
+        }
+
+        /* Contenedor principal */
+        main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas de cada pantalla */
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.28);
+            padding: 24px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Textos */
+        .title-gradient {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: #db2777;
+            background: linear-gradient(to right, #ec4899, #a855f7, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-solid-pink {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #ec4899;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .caption-italic {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 18px;
+        }
+
+        /* Fotos */
+        .photo-rect-wrap {
+            margin: 0 auto 16px;
+            width: 100%;
+            max-width: 260px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #334155;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .photo-rect-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .photos-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+
+        .photo-circle-ring {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(to top right, #f472b6, #facc15, #a855f7);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .photo-circle-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            display: block;
+        }
+
+        /* Botones */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #ec4899, #a855f7, #f59e0b);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(236, 72, 153, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            padding: 12px 18px;
+        }
+
+        .btn-green {
+            background: linear-gradient(to right, #10b981, #14b8a6);
+            color: #ffffff;
+            box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.5);
+            max-width: 220px;
+        }
+
+        .btn-danger-escape {
+            background: #ffe4e6;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+            font-size: 0.875rem;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: none;
+            z-index: 20;
+            width: auto;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .btn-play {
+            width: auto;
+            padding: 12px 32px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #ec4899, #a855f7);
+            color: #ffffff;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 18px -6px rgba(236, 72, 153, 0.5);
+        }
+
+        .btn-retry {
+            background: linear-gradient(to right, #f43f5e, #f97316);
+            color: #ffffff;
+            max-width: 240px;
+        }
+
+        /* Mensaje chistoso pantalla 1 */
+        .funny-msg {
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #b45309;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Arena botón escurridizo */
+        .escape-arena {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            border-radius: 16px;
+            background: linear-gradient(to bottom, #fdf2f8, #f5f3ff);
+            border: 2px dashed #fbcfe8;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        /* Minijuego */
+        .game-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .game-feedback {
+            height: 22px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #9333ea;
+        }
+
+        .game-area {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            border-radius: 16px;
+            background: linear-gradient(to bottom, #e0f2fe, #f5f3ff, #fffbeb);
+            border: 2px dashed #f9a8d4;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .player {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .player img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+        }
+
+        .player-fallback {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #fcd34d;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 1.9rem;
+        }
+
+        .game-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(3px);
+            padding: 18px;
+            z-index: 25;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 1.9rem;
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Cupón */
+        .coupon-box {
+            position: relative;
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(to right, #fefce8, #fdf2f8, #f5f3ff);
+            border: 2px dashed #f472b6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .coupon-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #ec4899;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        /* Canvas confeti */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Animaciones */
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Animación de vibración para el botón de dudar y al recibir daño */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-8px) rotate(-2deg); }
@@ -56,7 +407,6 @@
             animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
         }
 
-        /* Animación de entrada suave para las tarjetas */
         @keyframes popIn {
             0% { opacity: 0; transform: scale(0.92) translateY(16px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
@@ -66,18 +416,6 @@
             animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Canvas de confeti en pantalla completa sin bloquear clics */
-        #confettiCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 50;
-        }
-
-        /* Efecto de flotación sutil en emojis */
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
@@ -85,230 +423,147 @@
 
         .animate-float {
             animation: float 2.5s ease-in-out infinite;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            display: inline-block;
         }
-        .hidden {
-    display: none !important;
-}
+
+        /* Pantallas un poco más grandes */
+        @media (min-width: 640px) {
+            .card {
+                padding: 32px;
+            }
+            .photo-circle-ring {
+                width: 144px;
+                height: 144px;
+            }
+            .title-gradient {
+                font-size: 2rem;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 text-slate-800">
+<body>
     <audio id="audio-cumple" src="audiocumple.mpeg" preload="auto"></audio>
-
-    <!-- Canvas para la lluvia de confeti -->
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- Contenedor principal mobile-first -->
-    <main class="relative z-10 w-full max-w-md mx-auto">
-
-        <!-- ============================================== -->
-        <!-- PANTALLA 1: VERIFICACIÓN DE SEGURIDAD          -->
-        <!-- ============================================== -->
-        <section id="screen1" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl shadow-pink-200/70 border-2 border-white p-6 sm:p-8 text-center animate-pop">
-            <div class="mx-auto mb-5 w-full max-w-[260px] rounded-2xl overflow-hidden border-2 border-zinc-700 shadow-lg">
-                <img src="Cachetesprime.jpeg" alt="Cumpleañera" class="w-full h-auto block">
+    <main>
+        <!-- PANTALLA 1: VERIFICACIÓN DE SEGURIDAD -->
+        <section id="screen1" class="card animate-pop">
+            <div class="photo-rect-wrap">
+                <img src="Cachetesprime.jpeg" alt="Cumpleañera">
             </div>
-            <p class="text-sm text-zinc-500 italic mb-5 text-center">
-                Cachetes prime 😍😍😍
-            </p>
-            <h1 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 mb-3">
-                ¡Hola!
-            </h1>
-            <p class="text-slate-600 text-base sm:text-lg font-semibold mb-6 leading-snug">
-                Hoy alguien está cumpliendo 24 años ¿Eres tú cachetes?
-            </p>
+            <p class="caption-italic">Cachetes prime 😍😍😍</p>
+            <h1 class="title-gradient">¡Hola!</h1>
+            <p class="subtitle">Hoy alguien está cumpliendo 24 años ¿Eres tú cachetes?</p>
 
-            <!-- Mensaje chistoso al intentar dudar -->
-            <p id="funnyMsg1" class="hidden mb-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 text-sm font-bold">
-                Dale al otro botón pues
-            </p>
+            <p id="funnyMsg1" class="funny-msg hidden">Dale al otro botón pues</p>
 
-            <div class="flex flex-col gap-3">
-                <button id="btnYes1" onclick="sonarAudio()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 hover:brightness-105 active:scale-95 text-white font-bold text-lg shadow-lg shadow-pink-300/60 transition-all cursor-pointer">
-                    ¡Obvio soy yo!
-                </button>
-                <button id="btnNo1" class="w-full py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-base border border-slate-200 transition-colors cursor-pointer">
-                    No soy yo
-                </button>
+            <div class="btn-group">
+                <button id="btnYes1" onclick="sonarAudio()" class="btn btn-primary">¡Obvio soy yo!</button>
+                <button id="btnNo1" class="btn btn-secondary">No soy yo</button>
             </div>
         </section>
 
-        <!-- ============================================== -->
-        <!-- PANTALLA 2: EL BOTÓN ESCURRIDIZO               -->
-        <!-- ============================================== -->
-        <section id="screen2" class="hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl shadow-purple-200/70 border-2 border-white p-6 sm:p-8 text-center">
-            <div class="text-6xl mb-3 animate-float select-none">🎁✨</div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 mb-2">
-                Después de tanto drama, ¿te mereces un regalo de cumpleaños?
-            </h2>
-            <p class="text-slate-600 text-sm sm:text-base font-medium mb-4">
-                Piénsalo bien antes de responder...
-            </p>
+        <!-- PANTALLA 2: EL BOTÓN ESCURRIDIZO -->
+        <section id="screen2" class="card hidden">
+            <div class="animate-float">🎁✨</div>
+            <h2 class="title-gradient">Después de tanto drama, ¿te mereces un regalo de cumpleaños?</h2>
+            <p class="subtitle">Piénsalo bien antes de responder...</p>
 
-            <!-- Arena donde el botón "No" se escapa -->
-            <div id="escapeArena" class="relative w-full h-48 rounded-2xl bg-gradient-to-b from-pink-50/80 to-purple-50/80 border-2 border-dashed border-pink-200 p-4 flex flex-col items-center justify-start gap-3 overflow-hidden">
-                <button id="btnYes2" class="z-10 w-full max-w-[220px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 active:scale-95 text-white font-bold text-lg shadow-lg shadow-emerald-200 transition-all cursor-pointer">
-                    ¡Sí, obvio!
-                </button>
-                <button id="btnNo2" class="z-20 py-2.5 px-5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold text-sm border border-rose-200 shadow-sm transition-all duration-150 cursor-pointer touch-none">
-                    No, estoy bien así
-                </button>
+            <div id="escapeArena" class="escape-arena">
+                <button id="btnYes2" class="btn btn-green">¡Sí, obvio!</button>
+                <button id="btnNo2" class="btn-danger-escape">No, estoy bien así</button>
             </div>
         </section>
 
-        <!-- ============================================== -->
-        <!-- PANTALLA 3: MINIJUEGO DE ESQUIVAR CON PERSONAJE-->
-        <!-- ============================================== -->
-        <section id="screen3" class="hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl shadow-pink-200/70 border-2 border-white p-5 sm:p-7 text-center">
-            <h2 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 mb-1">
-                ¡Esquiva la vejez! 🥔💨
-            </h2>
-            <p class="text-slate-600 text-xs sm:text-sm font-medium mb-3">
-                Sobrevive <span class="font-bold text-purple-600">15 segundos</span>. Esquiva (👵 💊 🧾 🦴) y atrapa (🎁 🎂).
+        <!-- PANTALLA 3: MINIJUEGO -->
+        <section id="screen3" class="card hidden">
+            <h2 class="title-gradient">¡Esquiva la vejez! 🥔💨</h2>
+            <p style="color:#475569; font-size:0.85rem; margin-bottom:12px;">
+                Sobrevive <strong style="color:#9333ea;">15 segundos</strong>. Esquiva (👵 💊 🧾 🦴) y atrapa (🎁 🎂).
             </p>
 
-            <!-- Barra de marcador: Vidas, Tiempo y Puntos -->
-            <div class="flex items-center justify-between px-3 py-2 mb-3 rounded-2xl bg-slate-100 border border-slate-200 font-bold text-xs sm:text-sm">
-                <span id="livesDisplay" class="tracking-widest" aria-label="Vidas">❤️❤️❤️</span>
-                <span class="text-purple-600">
-                    ⏱️ <span id="timeDisplay" class="text-base">15</span>s
-                </span>
-                <span class="text-pink-600">
-                    Pts: <span id="scoreDisplay" class="text-base">0</span>
-                </span>
+            <div class="game-stats">
+                <span id="livesDisplay" aria-label="Vidas">❤️❤️❤️</span>
+                <span style="color:#9333ea;">⏱️ <span id="timeDisplay">15</span>s</span>
+                <span style="color:#db2777;">Pts: <span id="scoreDisplay">0</span></span>
             </div>
 
-            <!-- Feedback rápido -->
-            <div id="gameFeedback" class="h-5 mb-2 text-xs sm:text-sm font-extrabold text-purple-600">
-                ¡Preparada!
-            </div>
+            <div id="gameFeedback" class="game-feedback">¡Preparada!</div>
 
-            <!-- Recuadro tipo arcade responsive -->
-            <div id="gameArea" class="relative w-full h-80 rounded-2xl bg-gradient-to-b from-sky-100 via-purple-50 to-amber-50 border-2 border-dashed border-pink-300 overflow-hidden touch-none select-none shadow-inner">
-                <!-- Contenedor del personaje jugador -->
-                <div id="player" class="absolute bottom-2 left-1/2 -translate-x-1/2 w-16 h-16 flex items-center justify-center pointer-events-none select-none z-10 transition-transform duration-75">
+            <div id="gameArea" class="game-area">
+                <div id="player" class="player">
                     <img id="playerImg" src="papacachetes.jpeg" alt="Personaje"
-                         class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-lg"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <!-- Respaldo visual automático -->
-                    <div style="display:none;" class="w-16 h-16 rounded-full bg-amber-300 border-2 border-white shadow-lg items-center justify-center relative">
-                        <span class="text-3xl leading-none">🥔</span>
-                        <span class="absolute -top-2.5 text-lg">👑</span>
+                    <div class="player-fallback">
+                        <span>🥔</span>
+                        <span style="position:absolute; top:-10px; font-size:1.1rem;">👑</span>
                     </div>
                 </div>
 
-                <!-- Overlay inicial dentro del área de juego -->
-                <div id="gameStartOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-white/75 backdrop-blur-[2px] p-4 z-20">
-                    <p class="text-slate-700 font-bold text-sm mb-1">
-                        Arrastra con el dedo o usa las flechas ⬅️ ➡️
-                    </p>
-                    <p class="text-slate-500 text-xs mb-4">
-                        (En PC también funciona moviendo el mouse)
-                    </p>
-                    <button id="btnStartGame" class="py-3 px-8 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 active:scale-95 text-white font-bold text-lg shadow-lg shadow-pink-300/60 transition-all cursor-pointer">
-                        ¡Jugar!
-                    </button>
+                <div id="gameStartOverlay" class="game-overlay">
+                    <p style="color:#334155; font-weight:700; font-size:0.9rem; margin-bottom:4px;">Arrastra con el dedo o usa las flechas ⬅️ ➡️</p>
+                    <p style="color:#64748b; font-size:0.75rem; margin-bottom:16px;">(En PC también funciona moviendo el mouse)</p>
+                    <button id="btnStartGame" class="btn btn-play">¡Jugar!</button>
                 </div>
 
-                <!-- Overlay de derrota (0 vidas) -->
-                <div id="gameLoseOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm p-5 z-30 animate-pop">
-                    <span class="text-5xl mb-2">👵</span>
-                    <h3 class="text-xl font-bold text-rose-600 mb-1">
-                        ¡Te alcanzó la vejez!
-                    </h3>
-                    <p class="text-slate-600 text-sm font-bold mb-5">
-                        Intenta otra vez, no te dejes alcanzar 😂
-                    </p>
-                    <button id="btnRetryGame" class="w-full max-w-xs py-3 px-6 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 hover:brightness-105 active:scale-95 text-white font-bold text-lg shadow-lg shadow-rose-200 transition-all cursor-pointer">
-                        Reintentar 🔄
-                    </button>
+                <div id="gameLoseOverlay" class="game-overlay hidden animate-pop">
+                    <span style="font-size:3rem; margin-bottom:6px;">👵</span>
+                    <h3 style="color:#e11d48; font-size:1.25rem; margin-bottom:4px;">¡Te alcanzó la vejez!</h3>
+                    <p style="color:#475569; font-size:0.9rem; font-weight:700; margin-bottom:18px;">Intenta otra vez, no te dejes alcanzar 😂</p>
+                    <button id="btnRetryGame" class="btn btn-retry">Reintentar 🔄</button>
                 </div>
 
-                <!-- Overlay de victoria (15s sobrevividos) -->
-                <div id="gameWinOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm p-5 z-30 animate-pop">
-                    <span class="text-5xl mb-2 animate-float">🏆</span>
-                    <h3 class="text-2xl font-bold text-emerald-600 mb-1">
-                        ¡Sobreviviste!
-                    </h3>
-                    <p class="text-slate-600 text-sm font-bold mb-1">
-                        Todavía tienes reflejos de joven 🎉
-                    </p>
-                    <p id="finalScoreText" class="text-pink-600 text-xs font-extrabold mb-4">
-                        Puntos extra: 0
-                    </p>
-                    <button id="btnClaimPrize" class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:brightness-105 active:scale-95 text-white font-bold text-lg shadow-lg shadow-emerald-200 transition-all cursor-pointer">
-                        ¡Reclamar mi premio! 🎁
-                    </button>
+                <div id="gameWinOverlay" class="game-overlay hidden animate-pop">
+                    <span class="animate-float">🏆</span>
+                    <h3 style="color:#059669; font-size:1.4rem; margin-bottom:4px;">¡Sobreviviste!</h3>
+                    <p style="color:#475569; font-size:0.9rem; font-weight:700; margin-bottom:4px;">Todavía tienes reflejos de joven 🎉</p>
+                    <p id="finalScoreText" style="color:#db2777; font-size:0.8rem; font-weight:800; margin-bottom:16px;">Puntos extra: 0</p>
+                    <button id="btnClaimPrize" class="btn btn-green">¡Reclamar mi premio! 🎁</button>
                 </div>
             </div>
         </section>
 
-        <!-- ============================================== -->
-        <!-- PANTALLA 4: LA SORPRESA FINAL                  -->
-        <!-- ============================================== -->
-        <section id="screen4" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl shadow-pink-300/60 border-2 border-white p-6 sm:p-8 text-center">
-
-            <div class="text-center mb-5">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-pink-500">
-                    ¡Feliz Cumpleaños, Cachetes! 🎉
-                </h1>
-                <p class="text-xs sm:text-sm text-zinc-500 mt-1">
-                    24 añitos la criatura
-                </p>
+        <!-- PANTALLA 4: SORPRESA FINAL -->
+        <section id="screen4" class="card hidden">
+            <div style="margin-bottom: 18px;">
+                <h1 class="title-solid-pink">¡Feliz Cumpleaños, Cachetes! 🎉</h1>
+                <p style="font-size:0.85rem; color:#64748b;">24 añitos la criatura</p>
             </div>
 
-            <!-- Espacio estilizado para las dos fotos (responsive) -->
-            <div class="flex flex-wrap justify-center items-center gap-3 mb-4 w-full">
-                <!-- Foto 1 -->
-                <div class="w-28 h-28 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-pink-400 via-yellow-400 to-purple-500 shadow-lg">
-                    <img src="Cachetesprime.jpeg" alt="Cumpleañera" class="w-full h-full object-cover rounded-full border-2 border-white">
+            <div class="photos-row">
+                <div class="photo-circle-ring">
+                    <img src="Cachetesprime.jpeg" alt="Cumpleañera">
                 </div>
-
-                <!-- Foto 2 -->
-                <div class="w-28 h-28 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-tr from-pink-400 via-yellow-400 to-purple-500 shadow-lg">
-                    <img src="cachetespress.jpeg" alt="Cumpleañera" class="w-full h-full object-cover rounded-full border-2 border-white">
+                <div class="photo-circle-ring">
+                    <img src="cachetespress.jpeg" alt="Cumpleañera">
                 </div>
             </div>
-            <p class="text-sm text-zinc-500 italic mb-5 text-center">
-                perdón por no tener una foto decente 🫶
-            </p>
 
-            <!-- Mensaje -->
-            <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed mb-6">
+            <p class="caption-italic">perdón por no tener una foto decente 🫶</p>
+
+            <p style="color:#334155; font-size:1.05rem; font-weight:700; line-height:1.45; margin-bottom:20px;">
                 Que cumplas muchos más, ¡Te quiero un montón!
             </p>
 
-            <!-- Tarjeta tipo cupón punteado -->
-            <div class="relative mb-6 p-4 rounded-2xl bg-gradient-to-r from-yellow-50 via-pink-50 to-purple-50 border-2 border-dashed border-pink-400 shadow-sm">
-                <span class="inline-block px-3 py-0.5 rounded-full bg-pink-500 text-white text-xs font-extrabold tracking-wide uppercase mb-2">
-                    🎟️ Cupón Oficial Canjeable
-                </span>
-                <p class="text-slate-800 font-bold text-sm sm:text-base leading-snug">
+            <div class="coupon-box">
+                <span class="coupon-badge">🎟️ Cupón Oficial Canjeable</span>
+                <p style="color:#1e293b; font-weight:700; font-size:0.95rem;">
                     Vale por una comida / helado / salida
                 </p>
             </div>
-            <p class="text-sm text-zinc-500 italic mb-5 text-center">
-                más tarde el regalo 👍👍
-            </p>
 
-            <!-- Botones finales -->
-            <div class="flex flex-col gap-2.5">
-                <button id="btnMoreConfetti" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 hover:brightness-105 active:scale-95 text-white font-bold text-lg shadow-lg shadow-pink-300/60 transition-all cursor-pointer">
-                    Lanzar más confeti 🎉
-                </button>
+            <p class="caption-italic">más tarde el regalo 👍👍</p>
 
-                <button id="btnRestart" class="w-full py-2.5 px-4 rounded-xl bg-transparent hover:bg-slate-100 text-slate-500 font-bold text-sm transition-colors cursor-pointer">
-                    Repetitis
-                </button>
+            <div class="btn-group">
+                <button id="btnMoreConfetti" class="btn btn-primary">Lanzar más confeti 🎉</button>
+                <button id="btnRestart" class="btn btn-ghost">Repetitis</button>
             </div>
         </section>
-
     </main>
 
-    <!-- Lógica JavaScript -->
     <script>
-        // ==========================================
-        // REFERENCIAS A ELEMENTOS DEL DOM
-        // ==========================================
         const screen1 = document.getElementById('screen1');
         const screen2 = document.getElementById('screen2');
         const screen3 = document.getElementById('screen3');
@@ -339,9 +594,7 @@
         const btnMoreConfetti = document.getElementById('btnMoreConfetti');
         const btnRestart = document.getElementById('btnRestart');
 
-        // ==========================================
-        // PANTALLA 1: VERIFICACIÓN DE SEGURIDAD
-        // ==========================================
+        // PANTALLA 1
         const frasesNegacion = [
             "Dale al otro botón pues cachetes",
             "la licenciada en comedia",
@@ -353,7 +606,6 @@
             funnyMsg1.textContent = frasesNegacion[intentoNegacion % frasesNegacion.length];
             funnyMsg1.classList.remove('hidden');
             intentoNegacion++;
-
             btnNo1.classList.remove('animate-shake');
             void btnNo1.offsetWidth;
             btnNo1.classList.add('animate-shake');
@@ -365,19 +617,14 @@
             screen2.classList.add('animate-pop');
         });
 
-        // ==========================================
-        // PANTALLA 2: BOTÓN ESCURRIDIZO
-        // ==========================================
+        // PANTALLA 2
         function moveEscapeButton() {
             const arenaRect = escapeArena.getBoundingClientRect();
             const btnRect = btnNo2.getBoundingClientRect();
-
             const maxX = Math.max(0, arenaRect.width - btnRect.width - 16);
             const maxY = Math.max(60, arenaRect.height - btnRect.height - 16);
-
             const randomX = Math.floor(Math.random() * maxX) + 8;
             const randomY = Math.floor(Math.random() * (maxY - 60)) + 60;
-
             btnNo2.style.position = 'absolute';
             btnNo2.style.left = `${randomX}px`;
             btnNo2.style.top = `${randomY}px`;
@@ -390,14 +637,8 @@
         }
 
         btnNo2.addEventListener('mouseenter', moveEscapeButton);
-        btnNo2.addEventListener('touchstart', (e) => {
-            e.preventDefault();
-            moveEscapeButton();
-        }, { passive: false });
-        btnNo2.addEventListener('click', (e) => {
-            e.preventDefault();
-            moveEscapeButton();
-        });
+        btnNo2.addEventListener('touchstart', (e) => { e.preventDefault(); moveEscapeButton(); }, { passive: false });
+        btnNo2.addEventListener('click', (e) => { e.preventDefault(); moveEscapeButton(); });
 
         btnYes2.addEventListener('click', () => {
             screen2.classList.add('hidden');
@@ -406,21 +647,11 @@
             resetGameUI();
         });
 
-        // ==========================================
-        // PANTALLA 3: MINIJUEGO DE ESQUIVAR
-        // ==========================================
-        let score = 0;
-        let lives = 3;
-        let timeLeft = 15;
-        let gameActive = false;
-        let spawnTimerId = null;
-        let countdownTimerId = null;
-        let gameFrameId = null;
-        let fallingItems = [];
-
-        let playerX = 0;
+        // PANTALLA 3: MINIJUEGO
+        let score = 0, lives = 3, timeLeft = 15, gameActive = false;
+        let spawnTimerId = null, countdownTimerId = null, gameFrameId = null;
+        let fallingItems = [], playerX = 0;
         const keys = { left: false, right: false };
-
         const obstacleEmojis = ['👵', '💊', '🧾', '🦴'];
         const bonusEmojis = ['🎁', '🎂'];
 
@@ -447,22 +678,18 @@
             clearInterval(spawnTimerId);
             clearInterval(countdownTimerId);
             cancelAnimationFrame(gameFrameId);
-            spawnTimerId = null;
-            countdownTimerId = null;
-            gameFrameId = null;
+            spawnTimerId = countdownTimerId = gameFrameId = null;
         }
 
         function resetGameUI() {
             stopGameLoops();
             clearFallingItems();
-            score = 0;
-            lives = 3;
-            timeLeft = 15;
+            score = 0; lives = 3; timeLeft = 15;
             updateLivesUI();
             timeDisplay.textContent = timeLeft;
             scoreDisplay.textContent = score;
             gameFeedback.textContent = '¡Preparada!';
-            gameFeedback.className = 'h-5 mb-2 text-xs sm:text-sm font-extrabold text-purple-600';
+            gameFeedback.style.color = '#9333ea';
             gameStartOverlay.classList.remove('hidden');
             gameLoseOverlay.classList.add('hidden');
             gameWinOverlay.classList.add('hidden');
@@ -472,66 +699,50 @@
         function startGame() {
             stopGameLoops();
             clearFallingItems();
-            score = 0;
-            lives = 3;
-            timeLeft = 15;
-            gameActive = true;
-
+            score = 0; lives = 3; timeLeft = 15; gameActive = true;
             updateLivesUI();
             timeDisplay.textContent = timeLeft;
             scoreDisplay.textContent = score;
             gameFeedback.textContent = '¡Esquiva la vejez!';
-            gameFeedback.className = 'h-5 mb-2 text-xs sm:text-sm font-extrabold text-purple-600';
-
+            gameFeedback.style.color = '#9333ea';
             gameStartOverlay.classList.add('hidden');
             gameLoseOverlay.classList.add('hidden');
             gameWinOverlay.classList.add('hidden');
-
             setPlayerPosition(gameArea.clientWidth / 2);
 
             spawnItem();
             spawnTimerId = setInterval(spawnItem, 580);
-
             countdownTimerId = setInterval(() => {
                 if (!gameActive) return;
                 timeLeft -= 1;
                 timeDisplay.textContent = timeLeft;
-                if (timeLeft <= 0) {
-                    winGame();
-                }
+                if (timeLeft <= 0) winGame();
             }, 1000);
-
             gameLoop();
         }
 
         function spawnItem() {
             if (!gameActive) return;
-
             const isBonus = Math.random() < 0.25;
             const list = isBonus ? bonusEmojis : obstacleEmojis;
             const el = document.createElement('div');
             el.textContent = list[Math.floor(Math.random() * list.length)];
-            el.className = 'absolute text-3xl leading-none select-none pointer-events-none';
-
+            el.className = 'falling-item';
             const itemSize = 34;
             const maxX = Math.max(10, gameArea.clientWidth - itemSize - 10);
             const x = Math.floor(Math.random() * maxX) + 5;
             const y = -36;
             const speed = isBonus ? (Math.random() * 1.4 + 2.6) : (Math.random() * 1.8 + 3.0);
-
             el.style.left = `${x}px`;
             el.style.top = `${y}px`;
             gameArea.appendChild(el);
-
             fallingItems.push({ el, x, y, speed, isBonus, size: itemSize });
         }
 
         function gameLoop() {
             if (!gameActive) return;
-
-            const keySpeed = 7;
-            if (keys.left) setPlayerPosition(playerX - keySpeed);
-            if (keys.right) setPlayerPosition(playerX + keySpeed);
+            if (keys.left) setPlayerPosition(playerX - 7);
+            if (keys.right) setPlayerPosition(playerX + 7);
 
             const areaRect = gameArea.getBoundingClientRect();
             const playerRect = player.getBoundingClientRect();
@@ -545,59 +756,44 @@
                 item.y += item.speed;
                 item.el.style.top = `${item.y}px`;
 
-                const iLeft = item.x + 4;
-                const iRight = item.x + item.size - 4;
-                const iTop = item.y + 4;
-                const iBottom = item.y + item.size - 4;
-
-                const hit = iRight > pLeft && iLeft < pRight && iBottom > pTop && iTop < pBottom;
-
+                const hit = (item.x + item.size - 4) > pLeft && (item.x + 4) < pRight && (item.y + item.size - 4) > pTop && (item.y + 4) < pBottom;
                 if (hit) {
                     item.el.remove();
                     fallingItems.splice(i, 1);
-
                     if (item.isBonus) {
                         score += 10;
                         scoreDisplay.textContent = score;
                         gameFeedback.textContent = '¡Regalo! +10 pts 🎁';
-                        gameFeedback.className = 'h-5 mb-2 text-xs sm:text-sm font-extrabold text-emerald-600';
+                        gameFeedback.style.color = '#059669';
                     } else {
                         lives -= 1;
                         updateLivesUI();
                         gameFeedback.textContent = '¡Uy, te dio un golpe de vejez! -1 vida';
-                        gameFeedback.className = 'h-5 mb-2 text-xs sm:text-sm font-extrabold text-rose-500';
+                        gameFeedback.style.color = '#f43f5e';
                         player.classList.remove('animate-shake');
                         void player.offsetWidth;
                         player.classList.add('animate-shake');
-
-                        if (lives <= 0) {
-                            loseGame();
-                            return;
-                        }
+                        if (lives <= 0) { loseGame(); return; }
                     }
                     continue;
                 }
-
                 if (item.y > gameArea.clientHeight + 20) {
                     item.el.remove();
                     fallingItems.splice(i, 1);
                 }
             }
-
             gameFrameId = requestAnimationFrame(gameLoop);
         }
 
         function loseGame() {
-            stopGameLoops();
-            clearFallingItems();
+            stopGameLoops(); clearFallingItems();
             gameLoseOverlay.classList.remove('hidden');
         }
 
         function winGame() {
-            stopGameLoops();
-            clearFallingItems();
+            stopGameLoops(); clearFallingItems();
             gameFeedback.textContent = '¡Ganaste! 🎉';
-            gameFeedback.className = 'h-5 mb-2 text-xs sm:text-sm font-extrabold text-emerald-600';
+            gameFeedback.style.color = '#059669';
             finalScoreText.textContent = `Puntos extra: ${score} pts`;
             gameWinOverlay.classList.remove('hidden');
         }
@@ -605,15 +801,12 @@
         gameArea.addEventListener('touchmove', (e) => {
             if (!gameActive) return;
             e.preventDefault();
-            const rect = gameArea.getBoundingClientRect();
-            const touchX = e.touches[0].clientX - rect.left;
-            setPlayerPosition(touchX);
+            setPlayerPosition(e.touches[0].clientX - gameArea.getBoundingClientRect().left);
         }, { passive: false });
 
         gameArea.addEventListener('mousemove', (e) => {
             if (!gameActive) return;
-            const rect = gameArea.getBoundingClientRect();
-            setPlayerPosition(e.clientX - rect.left);
+            setPlayerPosition(e.clientX - gameArea.getBoundingClientRect().left);
         });
 
         window.addEventListener('keydown', (e) => {
@@ -628,7 +821,6 @@
 
         btnStartGame.addEventListener('click', startGame);
         btnRetryGame.addEventListener('click', startGame);
-
         btnClaimPrize.addEventListener('click', () => {
             screen3.classList.add('hidden');
             screen4.classList.remove('hidden');
@@ -636,13 +828,8 @@
             startContinuousConfetti();
         });
 
-        // ==========================================
-        // PANTALLA 4: BOTONES FINALES
-        // ==========================================
-        btnMoreConfetti.addEventListener('click', () => {
-            launchConfetti(140);
-        });
-
+        // PANTALLA 4
+        btnMoreConfetti.addEventListener('click', () => launchConfetti(140));
         btnRestart.addEventListener('click', () => {
             stopContinuousConfetti();
             screen4.classList.add('hidden');
@@ -656,22 +843,16 @@
             resetGameUI();
         });
 
-        // ==========================================
-        // SISTEMA DE CONFETI EN CANVAS
-        // ==========================================
+        // CONFETI
         const canvas = document.getElementById('confettiCanvas');
         const ctx = canvas.getContext('2d');
-        let particles = [];
-        let animationFrameId = null;
-        let confettiStreamInterval = null;
-
+        let particles = [], animationFrameId = null, confettiStreamInterval = null;
         const confettiColors = ['#ec4899', '#a855f7', '#facc15', '#38bdf8', '#4ade80'];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
@@ -690,21 +871,13 @@
         }
 
         function launchConfetti(count = 120) {
-            for (let i = 0; i < count; i++) {
-                particles.push(createParticle());
-            }
-            if (!animationFrameId) {
-                animateConfetti();
-            }
+            for (let i = 0; i < count; i++) particles.push(createParticle());
+            if (!animationFrameId) animateConfetti();
         }
 
         function startContinuousConfetti() {
             launchConfetti(140);
-            if (!confettiStreamInterval) {
-                confettiStreamInterval = setInterval(() => {
-                    launchConfetti(18);
-                }, 700);
-            }
+            if (!confettiStreamInterval) confettiStreamInterval = setInterval(() => launchConfetti(18), 700);
         }
 
         function stopContinuousConfetti() {
@@ -714,53 +887,30 @@
 
         function animateConfetti() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.y += p.speedY;
                 p.x += p.speedX + Math.sin(p.y * 0.02) * 0.6;
                 p.rotation += p.rotationSpeed;
-
                 ctx.save();
                 ctx.translate(p.x, p.y);
                 ctx.rotate((p.rotation * Math.PI) / 180);
                 ctx.fillStyle = p.color;
-
-                if (p.shape === 'rect') {
-                    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-                    ctx.fill();
-                }
+                if (p.shape === 'rect') ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                else { ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill(); }
                 ctx.restore();
-
-                if (p.y > canvas.height + 30) {
-                    particles.splice(i, 1);
-                }
+                if (p.y > canvas.height + 30) particles.splice(i, 1);
             }
-
-            if (particles.length > 0) {
-                animationFrameId = requestAnimationFrame(animateConfetti);
-            } else {
-                animationFrameId = null;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
+            if (particles.length > 0) animationFrameId = requestAnimationFrame(animateConfetti);
+            else { animationFrameId = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
         }
 
-        // --- CONTROL DE AUDIO ---
+        // AUDIO
         const audioCumple = document.getElementById('audio-cumple');
-
         function sonarAudio() {
             if (audioCumple) {
                 audioCumple.currentTime = 0;
-                audioCumple.play();
-            }
-        }
-
-        function callarAudio() {
-            if (audioCumple) {
-                audioCumple.pause();
+                audioCumple.play().catch(() => {});
             }
         }
     </script>
